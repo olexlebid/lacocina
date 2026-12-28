@@ -88,8 +88,7 @@ html:has(dialog[open]){overflow:hidden}
 .blaettern button:disabled{opacity:.4;cursor:default}
 
 .schiene{position:relative;background:linear-gradient(var(--rot) 0 58%,var(--stahl) 58%)}
-.leiste{position:relative;z-index:2;height:1.35rem;background:linear-gradient(#F6F9F9,#C6D0D0 48%,#93A1A1);box-shadow:0 6px 10px rgb(60 5 4/.32)}
-.bons{display:flex;gap:clamp(.9rem,1.5vw,1.5rem);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--rand);padding:0 var(--rand) 2.75rem;margin-top:-.4rem;scrollbar-width:none}
+.bons{display:flex;gap:clamp(.9rem,1.5vw,1.5rem);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--rand);padding:1rem var(--rand) 2.75rem;scrollbar-width:none}
 .bons::-webkit-scrollbar{display:none}
 .bons:focus-visible{outline-offset:-4px}
 .bon{flex:0 0 clamp(16.75rem,19.6vw,18.5rem);scroll-snap-align:start;filter:drop-shadow(var(--schatten));color:var(--tinte)}
@@ -109,7 +108,7 @@ html:has(dialog[open]){overflow:hidden}
 .abriss::after{content:"";position:absolute;inset:0}
 .bon .abriss:focus-visible{outline:none}
 .bon-papier:has(.abriss:focus-visible) .abriss{background:var(--rot);color:#fff}
-.bon-papier:has(.abriss:focus-visible){transform:translateY(8px)}
+.bon-papier:has(.abriss:focus-visible){transform:translateY(-6px)}
 .bon-alle .bon-papier{justify-content:center;align-items:flex-start;gap:.35rem;padding:1.5rem;background:var(--tinte);color:#fff;text-decoration:none}
 .bon-alle-zahl{font-size:var(--t-stufe);font-weight:800;font-stretch:75%;line-height:1}
 .bon-alle .ico{margin-top:.8rem;width:2rem;height:2rem}
@@ -277,7 +276,7 @@ html:has(dialog[open]){overflow:hidden}
   .werkzeuge :is(a,button):hover{background:var(--rot-tief)}
   .wahl:hover{background:#fff;color:var(--rot)}
   .blaettern button:not(:disabled):hover{background:#fff;color:var(--rot)}
-  .bon-papier:hover{transform:translateY(8px)}
+  .bon-papier:hover{transform:translateY(-6px)}
   .bon-papier:hover .abriss{background:var(--rot);color:#fff}
   .gericht:hover .gericht-name{color:var(--rot)}
   .betraege label:hover input:not(:checked)+span{background:rgb(255 255 255/.16)}
@@ -297,11 +296,11 @@ html:has(dialog[open]){overflow:hidden}
 @keyframes zeichnen{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
 @keyframes vorhang{to{transform:translateY(-100%);visibility:hidden}}
 
-/* Bewegung: der Bon läuft aus der Leiste */
+/* Bewegung: neue Bons rollen sich ab wie aus dem Drucker */
 @media (prefers-reduced-motion:no-preference){
-  .bon{animation:auftakt .62s var(--raus) calc(var(--i)*65ms + var(--auftakt,80ms)) both}
+  .bon{animation:auftakt .62s var(--raus) calc(var(--i)*65ms + var(--auftakt,80ms)) backwards}
   .bon-leer{animation:none}
-  .bons.frisch .bon{animation:drucken .62s var(--raus) calc(var(--i)*65ms + 80ms) both}
+  .bons.frisch .bon{animation:drucken .62s var(--raus) calc(var(--i)*65ms + 80ms) backwards}
   .bons.weg .bon{animation:einziehen .16s var(--weg) both}
   .kurse-bild img{transition:opacity .16s}.kurse-bild.wechselt img{opacity:0}
   .wertkarte{transition:transform .5s var(--raus)}.wertkarte.neu{transform:translateY(38%);transition:none}
@@ -309,10 +308,10 @@ html:has(dialog[open]){overflow:hidden}
     .kassenbon{animation:abrollen linear both;animation-timeline:view();animation-range:entry 5% cover 38%}
   }
 }
-/* Beim Laden ragt der untere Teil des Bons schon heraus: Datum, Preis und Knopf sind ab dem ersten Bild lesbar. */
-@keyframes auftakt{from{transform:translateY(-44%)}}
-@keyframes drucken{from{transform:translateY(-104%)}}
-@keyframes einziehen{to{transform:translateY(-104%)}}
+/* Beim Laden rutschen die Bons nur ein Stück: Datum, Preis und Knopf sind ab dem ersten Bild lesbar. */
+@keyframes auftakt{from{transform:translateY(-1rem)}}
+@keyframes drucken{from{clip-path:inset(0 -1.5rem 100%)}to{clip-path:inset(0 -1.5rem -2.75rem)}}
+@keyframes einziehen{from{clip-path:inset(0 -1.5rem -2.75rem)}to{clip-path:inset(0 -1.5rem 100%)}}
 @keyframes abrollen{from{clip-path:inset(0 0 72% 0)}to{clip-path:inset(0)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
