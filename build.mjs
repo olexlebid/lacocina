@@ -7,6 +7,7 @@ const kurs = Object.fromEntries(D.kurse.map((k) => [k.slug, k]));
 const start = { was: 'querbeet', ort: 'Hannover', wann: 'wochenende' };
 const treffer = D.termine.filter((t) => B.passt(t, kurs[t[2]], start));
 const naechster = (slug, ort) => D.termine.find((t) => t[2] === slug && (!ort || t[3] === ort));
+const ZEICHEN = ['raute', 'bogen', 'kreis', 'viertel', 'doppelraute', 'schale', 'kreuz'];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
 const gruppen = [['asien', 'Asien und Orient'], ['feuer', 'Feuer, Fleisch, Fisch'], ['europa', 'Europa und Amerika'], ['gruen', 'Grün'], ['handwerk', 'Handwerk'], ['anlass', 'Anlass und Saison']];
@@ -28,6 +29,7 @@ const ld = {
 };
 
 const werte = {
+  ZEICHEN: [...ZEICHEN, ...ZEICHEN].map((z, i) => `<svg style="--i:${i}"><use href="#z-${z}"/></svg>`).join(''),
   LOGO: readFileSync('src/logo.svg', 'utf8').trim(),
   OPT_WAS: optWas, OPT_ORT: optOrt, OPT_WANN: optWann,
   BONS: treffer.slice(0, 8).map((t, i) => B.bonHTML(t, kurs[t[2]], i)).join('\n'),

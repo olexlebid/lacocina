@@ -137,6 +137,17 @@ mehr.addEventListener('click', () => {
   if (!auf) $('#kurse').scrollIntoView();
 });
 
+/* Vorhang: jede Eingabe überspringt ihn */
+const vorhang = $('.vorhang');
+if (document.documentElement.classList.contains('intro')) {
+  const ende = new AbortController();
+  const auf = () => { ende.abort(); vorhang.remove(); };
+  for (const art of ['pointerdown', 'keydown', 'wheel']) {
+    addEventListener(art, () => { auf(); document.documentElement.classList.remove('intro'); }, { passive: true, signal: ende.signal });
+  }
+  vorhang.addEventListener('animationend', (e) => { if (e.target === vorhang) auf(); }, { signal: ende.signal });
+}
+
 /* Filme: laden und laufen nur im Bild, ohne Ton. Wer weniger Bewegung oder Daten will, startet selbst. */
 const sparsam = ruhig.matches || navigator.connection?.saveData;
 for (const rahmen of $$('[data-film]')) {
