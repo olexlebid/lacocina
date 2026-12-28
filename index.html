@@ -30,6 +30,8 @@
 <symbol id="i-rechts" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
 <symbol id="i-stern" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2.200 3 6.300 6.900.9-5 4.800 1.200 6.900L12 17.800l-6.100 3.300 1.200-6.900-5-4.800 6.900-.9Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="i-start" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
 <pattern id="muster" width="288" height="192" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round">
 <g transform="translate(20 20) scale(.56)"><path d="M10 10 90 90M90 10 10 90"/></g>
 <g transform="translate(116 20) scale(.56)"><path d="M10 10H90V90H10ZM50 10 90 50 50 90 10 50Z"/></g>
@@ -240,15 +242,16 @@
 <section class="abend" aria-labelledby="abend-titel">
   <h2 id="abend-titel">So läuft dein Abend am Herd</h2>
   <ol class="abend-reihe">
-    <li><picture><source media="(max-width: 700px)" srcset="assets/img/bar-800.webp"><img src="assets/img/bar-1600.webp" alt="Bar mit Weingläsern unter dem Leuchtschriftzug La Cocina" width="1600" height="901" loading="lazy" decoding="async"></picture><h3>Ankommen</h3><p>Jacke ablegen, anstoßen und die anderen kennenlernen.</p></li>
-    <li><picture><source media="(max-width: 700px)" srcset="assets/img/schuerzen-800.webp"><img src="assets/img/schuerzen-1600.webp" alt="Gäste in grauen Schürzen bereiten gemeinsam Zutaten vor" width="1600" height="1202" loading="lazy" decoding="async"></picture><h3>Schürze an</h3><p>Kurze Einweisung, Hände waschen und ran an den Herd.</p></li>
-    <li><picture><source media="(max-width: 700px)" srcset="assets/img/kochinsel-800.webp"><img src="assets/img/kochinsel-1600.webp" alt="Eine Gruppe kocht gemeinsam an der Kochinsel" width="1600" height="1067" loading="lazy" decoding="async"></picture><h3>Kochen</h3><p>Der Küchenmeister zeigt, ihr macht: schneiden, abschmecken, anrichten.</p></li>
-    <li><picture><source media="(max-width: 700px)" srcset="assets/img/tafel-800.webp"><img src="assets/img/tafel-1600.webp" alt="Gedeckte Tafeln mit Kerzen vor der Fensterfront" width="1600" height="901" loading="lazy" decoding="async"></picture><h3>Zusammen essen</h3><p>An der gedeckten Tafel esst ihr, was ihr gekocht habt.</p></li>
+    <li><div class="abend-bild" data-film="ankommen"><img src="assets/img/abend-ankommen.webp" alt="Film: das Haus der La Cocina in der Abendsonne, der Eingang und eine Kristalllampe" width="720" height="1280" loading="lazy" decoding="async"></div><h3>Ankommen</h3><p>Jacke ablegen, anstoßen und die anderen kennenlernen.</p></li>
+    <li><div class="abend-bild"><picture><source media="(max-width: 700px)" srcset="assets/img/schuerzen-800.webp"><img src="assets/img/schuerzen-1600.webp" alt="Gäste in grauen Schürzen bereiten gemeinsam Zutaten vor" width="1600" height="1202" loading="lazy" decoding="async"></picture></div><h3>Schürze an</h3><p>Kurze Einweisung, dann geht es ran an den Herd.</p></li>
+    <li><div class="abend-bild" data-film="kochen"><img src="assets/img/abend-kochen.webp" alt="Film: Vorspeisen anrichten, Hände waschen, Garnelen in eine Schüssel geben" width="720" height="1280" loading="lazy" decoding="async"></div><h3>Kochen</h3><p>Hände waschen, schneiden, abschmecken, anrichten: Der Küchenmeister zeigt, ihr macht.</p></li>
+    <li><div class="abend-bild"><picture><source media="(max-width: 700px)" srcset="assets/img/tafel-800.webp"><img src="assets/img/tafel-1600.webp" alt="Gedeckte Tafeln mit Kerzen vor der Fensterfront" width="1600" height="901" loading="lazy" decoding="async"></picture></div><h3>Zusammen essen</h3><p>An der gedeckten Tafel esst ihr, was ihr gekocht habt.</p></li>
   </ol>
 </section>
 
 <section class="stimmen" id="bewertungen" aria-labelledby="stimmen-titel">
   <div class="stimmen-kopf">
+    <div class="sterne" aria-hidden="true"><svg><use href="#i-stern"/></svg><svg><use href="#i-stern"/></svg><svg><use href="#i-stern"/></svg><svg><use href="#i-stern"/></svg><svg><use href="#i-stern"/></svg></div>
     <h2 id="stimmen-titel">5,0 von 5 Sternen</h2>
     <p>Durchschnitt aus 17.963 Google-Bewertungen: Hamburg&nbsp;8.699, Hannover&nbsp;5.599, Bremen&nbsp;3.270, Berlin&nbsp;395.</p>
     <a class="textlink" href="https://lacocina.de/bewertungen/">Alle Bewertungen lesen</a>

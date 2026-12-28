@@ -137,6 +137,35 @@ mehr.addEventListener('click', () => {
   if (!auf) $('#kurse').scrollIntoView();
 });
 
+/* Filme: laden und laufen nur im Bild, ohne Ton. Wer weniger Bewegung oder Daten will, startet selbst. */
+const sparsam = ruhig.matches || navigator.connection?.saveData;
+for (const rahmen of $$('[data-film]')) {
+  const knopf = document.createElement('button');
+  let film;
+  let gewollt = !sparsam;
+  let imBild = false;
+  const lauf = () => {
+    knopf.setAttribute('aria-label', gewollt ? 'Film anhalten' : 'Film abspielen');
+    knopf.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-${gewollt ? 'pause' : 'start'}"/></svg>`;
+    if (!gewollt || !imBild) { film?.pause(); return; }
+    if (!film) {
+      film = document.createElement('video');
+      film.muted = film.loop = film.playsInline = true;
+      film.tabIndex = -1;
+      film.setAttribute('aria-hidden', 'true');
+      film.innerHTML = ['webm', 'mp4'].map((t) => `<source src="assets/video/${rahmen.dataset.film}.${t}" type="video/${t}">`).join('');
+      knopf.before(film);
+    }
+    film.play().catch((e) => { if (e.name === 'NotAllowedError') { gewollt = false; lauf(); } });
+  };
+  knopf.type = 'button';
+  knopf.className = 'film-knopf';
+  knopf.addEventListener('click', () => { gewollt = !gewollt; lauf(); });
+  rahmen.append(knopf);
+  lauf();
+  new IntersectionObserver(([e]) => { imBild = e.isIntersecting; lauf(); }, { threshold: 0.2 }).observe(rahmen);
+}
+
 /* Gutschein */
 const gForm = $('.gutschein-form');
 const wunsch = $('#wunsch');
@@ -160,14 +189,23 @@ wunsch.disabled = true;
 gForm.addEventListener('change', (e) => { if (e.target.type === 'radio') gutschein(false); });
 wunsch.addEventListener('input', () => gutschein(true));
 
-/* Küchen */
+/* Küchen: in der Reihe öffnet der Mauszeiger, gestapelt und per Touch der Klick */
 const kuechen = $$('.kueche');
+const reihe = matchMedia('(min-width:1101px) and (hover:hover) and (pointer:fine)');
+function oeffne(k) {
+  for (const x of kuechen) {
+    const auf = x === k;
+    x.classList.toggle('offen', auf);
+    $('button', x).setAttribute('aria-expanded', auf);
+  }
+}
+let kuechenUhr;
 for (const k of kuechen) {
-  $('button', k).addEventListener('click', () => {
-    for (const x of kuechen) {
-      const auf = x === k;
-      x.classList.toggle('offen', auf);
-      $('button', x).setAttribute('aria-expanded', auf);
-    }
+  $('button', k).addEventListener('click', () => { clearTimeout(kuechenUhr); oeffne(k); });
+  // Kurze Pause, damit ein Zeiger auf dem Weg nach unten nicht jede Küche aufreißt.
+  k.addEventListener('pointerenter', (e) => {
+    clearTimeout(kuechenUhr);
+    if (e.pointerType === 'mouse' && reihe.matches) kuechenUhr = setTimeout(oeffne, 70, k);
   });
+  k.addEventListener('pointerleave', () => clearTimeout(kuechenUhr));
 }

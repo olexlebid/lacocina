@@ -54,7 +54,7 @@ p{text-wrap:pretty}
 .sprache{font-weight:700}
 .menue-auf{display:none!important}
 .kopf :focus-visible,.bestellung :focus-visible{outline-color:#fff}
-.knopf-kopf{display:none;min-height:2.75rem;padding:.4rem 1.1rem;background:#fff;color:var(--rot);font-size:var(--t-text);transition:opacity .2s,transform .3s var(--raus);order:3}
+.knopf-kopf{display:none;flex:none;white-space:nowrap;min-height:2.75rem;padding:.4rem 1.1rem;background:#fff;color:var(--rot);font-size:var(--t-text);transition:opacity .2s,transform .3s var(--raus);order:3}
 .kopf.unten .knopf-kopf{display:inline-flex}
 @starting-style{.kopf.unten .knopf-kopf{opacity:0;transform:translateY(-6px)}}
 
@@ -153,24 +153,27 @@ html:has(dialog[open]){overflow:hidden}
 .karte-mehr{display:none}
 
 /* 4 Abend */
-.abend{background:var(--petrol);color:#fff;padding:var(--luft) 0 var(--luft)}
-.abend h2{padding-inline:var(--rand);margin-bottom:clamp(1.75rem,3.5vw,3rem)}
-.abend-reihe{display:grid;grid-template-columns:3fr 4.6fr 6fr 4.2fr;gap:.5rem}
-.abend-reihe img{width:100%;height:clamp(18rem,34vw,33rem);object-fit:cover}
-.abend-reihe li:nth-child(1) img{object-position:22% 50%}
+.abend{background:var(--petrol);color:#fff;padding:var(--luft) var(--rand)}
+.abend h2{margin-bottom:clamp(1.75rem,3.5vw,3rem)}
+.abend-reihe{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.9rem,1.7vw,1.5rem)}
+.abend-bild{position:relative;aspect-ratio:5/7;overflow:clip;background:var(--petrol-tief)}
+.abend-bild :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.abend-reihe li:nth-child(1) :is(img,video){object-position:50% 62%}
 .abend-reihe li:nth-child(2) img{object-position:74% 50%}
+.abend-reihe li:nth-child(3) :is(img,video){object-position:50% 70%}
 .abend-reihe li:nth-child(4) img{object-position:40% 60%}
+.film-knopf{position:absolute;right:.6rem;bottom:.6rem;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:4px;background:rgb(12 35 33/.72);color:#fff;transition:background-color .16s}
+.film-knopf:focus-visible{outline-color:#fff}
 .abend-reihe h3{margin:1.25rem 0 .35rem}
-.abend-reihe h3,.abend-reihe p{padding-inline:clamp(1rem,1.6vw,1.75rem)}
-.abend-reihe li:first-child :is(h3,p){padding-left:var(--rand)}
 .abend-reihe p{color:var(--auf-petrol);max-width:26em}
 
 /* 5 Stimmen */
 .stimmen{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2.5rem,5vw,4.5rem) 1.5rem;padding:var(--luft) var(--rand)}
 .stimme-gross{grid-area:1/1/2/9}
-.stimme-gross p{font-size:var(--t-satz);font-stretch:75%;font-weight:800;line-height:.95;letter-spacing:-.022em;text-indent:-.36em;padding-left:.36em}
+.stimme-gross p{font-size:var(--t-satz);font-stretch:75%;font-weight:800;line-height:1.04;letter-spacing:-.022em;text-indent:-.36em;padding-left:.36em;text-wrap:balance}
 .stimmen footer{margin-top:.75rem;color:var(--schiefer)}
 .stimmen-kopf{grid-area:1/9/2/13;align-self:end}
+.sterne{display:flex;gap:.2rem;margin-bottom:.7rem;color:var(--rot)}.sterne svg{width:2.1rem;height:2.1rem;fill:currentColor}
 .stimmen-kopf h2{font-size:var(--t-stufe)}
 .stimmen-kopf p{margin:.75rem 0 .35rem}
 .stimmen-liste{grid-column:1/-1;display:grid;grid-template-columns:5fr 6fr 5fr;gap:2rem clamp(1.5rem,4vw,4.5rem)}
@@ -216,12 +219,12 @@ html:has(dialog[open]){overflow:hidden}
 .kuechen h2{padding-inline:var(--rand);margin-bottom:clamp(1.75rem,3.5vw,3rem)}
 .kuechen-reihe{display:flex;gap:.5rem;height:clamp(29rem,40vw,37rem)}
 .kueche{position:relative;flex:1 1 0;min-width:0;overflow:clip;background:var(--petrol-tief);color:#fff;transition:flex-grow .55s var(--raus)}
-.kueche.offen{flex-grow:4.2}
+.kueche.offen{flex-grow:3}
 .kueche button{position:absolute;inset:0;width:100%;text-align:left}
 .kueche button img,.kueche button svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .kueche-muster button svg{color:#2B6A63}
 .kueche button::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(8 30 28/.12),rgb(8 30 28/.38) 45%,rgb(8 30 28/.9))}
-.kueche button span{position:absolute;z-index:1;left:1.25rem;bottom:1.1rem;font-size:var(--t-stufe);font-stretch:75%;font-weight:800;line-height:1;transition:transform .55s var(--raus)}
+.kueche button span{position:absolute;z-index:1;left:1.25rem;bottom:1.1rem;font-size:clamp(1.625rem,2.5vw,2.5rem);white-space:nowrap;font-stretch:75%;font-weight:800;line-height:1;transition:transform .55s var(--raus)}
 .kueche.offen button span{transform:translateY(-11.6rem)}
 .kueche-info{position:absolute;left:1.25rem;bottom:1.25rem;width:20rem;height:10.6rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.3rem;visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
 .kueche.offen .kueche-info{visibility:visible;opacity:1;transition:opacity .35s .18s,visibility 0s .1s}
@@ -268,6 +271,7 @@ html:has(dialog[open]){overflow:hidden}
 @media (hover:hover) and (pointer:fine){
   .knopf:hover{background:var(--rot-tief)}
   .knopf-kopf:hover,.gutschein-form .knopf:hover{background:var(--stahl)}
+  .film-knopf:hover{background:var(--tinte)}
   .knopf-linie:hover{background:var(--tinte);color:#fff}
   .haupt a:hover,.fuss nav a:hover,.google:hover{text-decoration:underline}
   .werkzeuge :is(a,button):hover{background:var(--rot-tief)}
@@ -301,6 +305,8 @@ html:has(dialog[open]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* Kleiner */
+@media (max-width:1280px){.kopf{gap:1rem}.haupt{gap:1rem}}
+@media (min-width:1101px) and (max-width:1180px){.kopf.unten .sprache{display:none}.knopf-kopf{padding-inline:.9rem}}
 @media (max-width:1100px){
   .haupt,.nur-breit{display:none!important}
   .menue-auf{display:grid!important}
@@ -309,14 +315,11 @@ html:has(dialog[open]){overflow:hidden}
   .stimme-gross{grid-area:1/1/2/13}.stimmen-kopf{grid-area:2/1/3/13}
   .gutschein{grid-template-columns:1fr 1fr}
   .preis-foto{grid-area:1/1/2/9}.kassenbon-halter{grid-area:1/6/3/13}.preis-text{grid-area:2/1/3/6}
-  .abend-reihe{grid-template-columns:1fr 1.5fr}.abend-reihe li:nth-child(3){order:1}.abend-reihe{row-gap:2.5rem}
-  .abend-reihe{grid-template-columns:4fr 6fr}.abend-reihe li:nth-child(3),.abend-reihe li:nth-child(4){order:0}
-  .abend-reihe img{height:clamp(16rem,42vw,26rem)}
-  .abend-reihe li:nth-child(3) :is(h3,p){padding-left:var(--rand)}
+  .abend-reihe{grid-template-columns:1fr 1fr;row-gap:2.5rem}.abend-bild{aspect-ratio:1}
   .mehr{grid-template-columns:1fr}.show{grid-row:auto}
   .wertkarte strong{font-size:var(--t-gross)}
   .kuechen-reihe{flex-direction:column;height:auto}
-  .kueche button span,.kueche-info{left:var(--rand)}
+  .kueche button span,.kueche-info{left:var(--rand)}.kueche button span{font-size:var(--t-stufe)}
   .kueche-info a:not(.knopf){padding-block:.6rem}.kueche-info{gap:.1rem}.kueche-info .knopf{margin-top:0}
   .fuss nav a{padding-block:.7rem}.google{padding-block:.75rem}
   .kueche{flex:none;height:6.5rem;transition:height .45s var(--raus)}.kueche.offen{height:24rem}
@@ -343,11 +346,9 @@ html:has(dialog[open]){overflow:hidden}
   .gericht-termin{grid-area:2/2/3/3;align-self:start}
   .karte-mehr{display:inline-flex;width:100%}
   .karte:not(.alles) .gang:nth-child(n+3){display:none}
-  .abend-reihe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--rand);padding-inline:var(--rand);gap:.75rem;scrollbar-width:none}
-  .abend-reihe li{flex:0 0 78vw;scroll-snap-align:start}
-  .abend-reihe img{height:68vw}
-  .abend-reihe :is(h3,p),.abend-reihe li:nth-child(odd) :is(h3,p){padding-inline:0}
-  .stimmen{grid-template-columns:1fr;gap:2.5rem}.stimme-gross,.stimmen-kopf{grid-area:auto}.stimme-gross p{line-height:1.04}.stimmen-liste{grid-template-columns:1fr}
+  .abend-reihe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--rand);margin-inline:calc(var(--rand)*-1);padding-inline:var(--rand);gap:.75rem;scrollbar-width:none}
+  .abend-reihe li{flex:0 0 78vw;scroll-snap-align:start}.abend-bild{aspect-ratio:4/5}
+  .stimmen{grid-template-columns:1fr;gap:2.5rem}.stimme-gross,.stimmen-kopf{grid-area:auto}.stimmen-liste{grid-template-columns:1fr}
   .gutschein{grid-template-columns:1fr;padding-block:3rem;gap:1.75rem}
   .gutschein-form{margin-inline:calc(var(--rand)*-1);margin-bottom:-3rem;padding:2rem var(--rand) 3rem}
   .teams{display:block}.teams-foto img{height:72vw}.teams-text,.formate{padding-inline:var(--rand)}
