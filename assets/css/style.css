@@ -170,7 +170,14 @@ html:has(dialog[open]){overflow:hidden}
 .stimmen{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2.5rem,5vw,4.5rem) 1.5rem;padding:var(--luft) var(--rand)}
 .stimme-gross{grid-area:1/1/2/9}
 .stimme-gross p{font-size:var(--t-satz);font-stretch:75%;font-weight:800;line-height:1.04;letter-spacing:-.022em;text-indent:-.36em;padding-left:.36em;text-wrap:balance}
-.stimmen footer{margin-top:.75rem;color:var(--schiefer)}
+.gast{display:flex;align-items:center;gap:.9rem;margin-top:1.1rem;color:var(--schiefer);line-height:1.4}
+.gast b{color:var(--tinte);font-weight:700}
+.gast-text>span{display:block}.gast-text .gast-note{display:flex;flex-wrap:wrap;align-items:center;gap:0 .6rem;font-size:var(--t-klein)}
+.gast-note a{position:relative;padding-block:.2rem;color:var(--schiefer)}.gast-note a::after{content:"";position:absolute;inset:-.75rem -.5rem -.4rem}
+.note{display:flex;gap:.1rem;color:var(--rot)}.note svg{width:.95rem;height:.95rem;fill:currentColor}
+.avatar{position:relative;isolation:isolate;flex:none;display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:50%;overflow:clip;background:var(--petrol);color:#fff;font-stretch:75%;font-weight:800;font-size:var(--t-titel);letter-spacing:.01em}
+.avatar svg{position:absolute;z-index:-1;inset:0;width:100%;height:100%;fill:none;stroke:#2B6A63;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.stimme-gross .avatar{background:var(--rot)}.stimme-gross .avatar svg{stroke:#E0453F}
 .stimmen-kopf{grid-area:1/9/2/13;align-self:end}
 .sterne{display:flex;gap:.2rem;margin-bottom:.7rem;color:var(--rot)}.sterne svg{width:2.1rem;height:2.1rem;fill:currentColor}
 .stimmen-kopf h2{font-size:var(--t-stufe)}
@@ -280,7 +287,7 @@ html:has(dialog[open]){overflow:hidden}
   .bon-papier:hover .abriss{background:var(--rot);color:#fff}
   .gericht:hover .gericht-name{color:var(--rot)}
   .betraege label:hover input:not(:checked)+span{background:rgb(255 255 255/.16)}
-  .textlink:hover{color:var(--rot)}
+  .textlink:hover,.gast-note a:hover{color:var(--rot)}
   .fragen summary:hover{color:var(--rot)}
 }
 
