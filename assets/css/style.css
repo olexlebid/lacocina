@@ -317,6 +317,8 @@ html:has(dialog[open]){overflow:hidden}
   .wertkarte strong{font-size:var(--t-gross)}
   .kuechen-reihe{flex-direction:column;height:auto}
   .kueche button span,.kueche-info{left:var(--rand)}
+  .kueche-info a:not(.knopf){padding-block:.6rem}.kueche-info{gap:.1rem}.kueche-info .knopf{margin-top:0}
+  .fuss nav a{padding-block:.7rem}.google{padding-block:.75rem}
   .kueche{flex:none;height:6.5rem;transition:height .45s var(--raus)}.kueche.offen{height:24rem}
 }
 @media (max-width:700px){
